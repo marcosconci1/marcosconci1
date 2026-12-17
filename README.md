@@ -49,11 +49,11 @@ config:
 ---
 flowchart TD
     A[Ingest → Clean → Enrich] --> B[Relevance filter]
-    B --> C[Generate comments]
-    B -.-> X[Drop irrelevant posts]
+    B --> C[Draft comments]
+    B -.-> X[Drop irrelevant]
     C --> D[Google Sheets · Human review]
     D --> E[Approved: post manually]
-    D -.-> Y[Rejected: discard]
+    D -.-> Y[Reject]
     classDef default fill:transparent,stroke:#89939e,stroke-width:1px,filter:none
     linkStyle default stroke:#89939e,stroke-width:1px
 ```
@@ -83,9 +83,9 @@ config:
 ---
 flowchart TD
     A[Select CLI] --> B[Isolated run and commit]
-    B --> C[Independent reviews<br/>by default]
+    B --> C[Two reviewers<br/>by default]
     C --> D[Both pass: done]
-    B -. Quota or check fails .-> H[Managed ai-memory<br/>handoff?]
+    B -. Quota or<br/>check fails .-> H[Managed ai-memory<br/>handoff?]
     C -. Fail .-> H
     H -->|Confirmed| A
     H -.-> S[Else stop and keep work]
