@@ -48,8 +48,7 @@ config:
     curve: linear
 ---
 flowchart TD
-    A[Ingest → Clean → Enrich] --> B[Relevance filter]
-    B --> C[Draft comments]
+    B[Ingest → Clean → Enrich<br/>Filter by relevance] --> C[Generate comments]
     B -.-> X[Drop irrelevant]
     C --> D[Google Sheets · Human review]
     D --> E[Approved: post manually]
@@ -82,10 +81,9 @@ config:
     curve: linear
 ---
 flowchart TD
-    A[Select CLI] --> B[Isolated run and commit]
-    B --> C[Two reviewers<br/>by default]
+    A[Select CLI → Isolated run] --> C[Commit · Two reviews<br/>by default]
     C --> D[Both pass: done]
-    B -. Quota or<br/>check fails .-> H[Managed ai-memory<br/>handoff?]
+    A -. Quota or<br/>check fails .-> H[Managed ai-memory<br/>handoff?]
     C -. Fail .-> H
     H -->|Confirmed| A
     H -.-> S[Else stop and keep work]
